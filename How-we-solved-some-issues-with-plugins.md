@@ -1,0 +1,10 @@
+* Notas sobre plugins:
+* Seguridad: https://github.com/EddyVerbruggen/SSLCertificateChecker-PhoneGap-Plugin
+* Camera:
+  *  Se puede establecer que porcentaje de calidad queremos basados en el original, además del tamaño. iOS tiene problemas con los tamaños de las imágenes que tenemos en memoria, tuvimos muchos problemas usando imágenes en base64, en general es mejor usar imágenes guardadas en el disco.
+  * NO USAR PNG!! (evitar configurar propiedad ‘encodingType’ = 0, usar siempre valor 1). PNG es un formato que no permite compresión, por lo tanto si se utiliza se ignorara la propiedad quality antes mencionada, esto es importante en ios (único que soporta png como formato para tomar fotos) ya que safari posee serios problemas para el manejo de la memoria con imágenes (limite fijo de 7.5 MB si se supera safari se cae, y no la gestiona bien i.e no libera la memoria de forma correcta). Es recomendable cargar las imágeness con objetos canvas y SIEMPRE forzar a que cargue con formato jpeg (PNG es el default), tanto para mostrar en la vista como para obtener el base64. (Tuvimos varios problemas por limitaciones que existen en safari). Es importante definir el formato de salida cuando utilizamos canvas para pasar imagenes a base64.
+  * La camara en android guarda temporalmente las fotos en cache, pero para persistirlas hay que copiar estas imágenes a otro directorio.
+Luego de sacar una foto es bueno limpiar el caché ( más que nada en ios ), para hacer esto llamar a: navigator.camera.cleanup 
+FileSystem:
+El plugin implementa esta intefase: http://www.html5rocks.com/es/tutorials/file/filesystem/ igualmente para nosotros la mejor manera de usar este plugin fue a traves de ng-cordova con esta documentacion: http://ngcordova.com/docs/plugins/file/
+  * Super importante saber que algunos directorios son privados y no los pueden ver otras aplicaciones. Por ejemplo: El explorador de archivos de android no puede ver cordova.file.dataDirectory, pero si puede ver la carpeta de caché.
