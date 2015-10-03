@@ -1,4 +1,4 @@
-* Notas sobre plugins:
+**Notas sobre plugins:**
 * Seguridad: https://github.com/EddyVerbruggen/SSLCertificateChecker-PhoneGap-Plugin
 * Camera:
   *  Se puede establecer que porcentaje de calidad queremos basados en el original, además del tamaño. iOS tiene problemas con los tamaños de las imágenes que tenemos en memoria, tuvimos muchos problemas usando imágenes en base64, en general es mejor usar imágenes guardadas en el disco.
